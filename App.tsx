@@ -1,6 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 import MapView, { PROVIDER_GOOGLE } from 'react-native-maps';
+import {useRef} from 'react';
 
 const initialRegion = {
   latitude: 41.5023,
@@ -11,12 +12,16 @@ const initialRegion = {
 
 
 export default function App() {
+
+  const mapRef = useRef<MapView>();
   return (
     <View style={styles.container}>
       <MapView style={{ width: '100%', height: '100%' }} 
         initialRegion={initialRegion}
         provider = {PROVIDER_GOOGLE}
-        showsUserLocation={true}
+        showsUserLocation
+        ref={mapRef}
+      
         
       />
     </View>
