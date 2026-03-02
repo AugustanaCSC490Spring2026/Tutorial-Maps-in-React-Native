@@ -1,7 +1,8 @@
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import MapView, { PROVIDER_GOOGLE } from 'react-native-maps';
+import MapView, { PROVIDER_GOOGLE, Marker } from 'react-native-maps';
 import {useEffect, useRef} from 'react';
+import {markers } from './markers';
 
 const initialRegion = {
   latitude: 41.5023,
@@ -25,7 +26,11 @@ export default function App() {
         showsMyLocationButton
         mapPadding={{ top: 40, right: 0, bottom: 0, left: 0 }}
         ref={mapRef}
-      />
+      >
+        {markers.map((marker, index) => (
+          <Marker key={index} coordinate={{latitude: marker.latitude, longitude: marker.longitude}} title={marker.name} />
+        ))}
+        </MapView>
     </View>
   );
 }
