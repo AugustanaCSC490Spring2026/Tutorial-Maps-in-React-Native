@@ -1,7 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import MapView, { PROVIDER_GOOGLE } from 'react-native-maps';
-import {useRef} from 'react';
+import {useEffect, useRef} from 'react';
 
 const initialRegion = {
   latitude: 41.5023,
@@ -14,15 +14,17 @@ const initialRegion = {
 export default function App() {
 
   const mapRef = useRef<MapView>();
+
+  const focusMap = () => {}
   return (
-    <View style={styles.container}>
-      <MapView style={{ width: '100%', height: '100%' }} 
+    <View style={{flex: 1}}>
+      <MapView style={StyleSheet.absoluteFill} 
         initialRegion={initialRegion}
         provider = {PROVIDER_GOOGLE}
         showsUserLocation
+        showsMyLocationButton
+        mapPadding={{ top: 40, right: 0, bottom: 0, left: 0 }}
         ref={mapRef}
-      
-        
       />
     </View>
   );
